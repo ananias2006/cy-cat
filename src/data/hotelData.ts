@@ -85,6 +85,18 @@ export const MEDIA = {
     '/assets/aistudio/SaveClip.App_649246169_18075517100123942_3850104369948276484_n_7ee6f63c.jpg',
   quartoMarieCompleto:
     '/assets/aistudio/SaveClip.App_627234417_18341828332210564_7256798278545179630_n_50083ee1.jpg',
+  waEscadinhaLaranja:
+    '/assets/aistudio/WhatsApp_Image_2026-12-18_at_15.25.39__2__d445df37.jpeg',
+  waQuartoAmareloBranca:
+    '/assets/aistudio/WhatsApp_Image_2026-12-18_at_15.25.39__1__2cc93950.jpeg',
+  waTorreJanelaTelada:
+    '/assets/aistudio/WhatsApp_Image_2026-12-18_at_15.25.39_b06cde51.jpeg',
+  waRedeVarandaTelada:
+    '/assets/aistudio/WhatsApp_Image_2026-12-18_at_15.25.38__1__360a13d9.jpeg',
+  waSalaRosaOncinha:
+    '/assets/aistudio/WhatsApp_Image_2026-12-18_at_15.25.38__2__97d1bdb9.jpeg',
+  waCyCarinhoGatinho:
+    '/assets/aistudio/WhatsApp_Image_2026-12-18_at_15.25.38_3da6f29d.jpeg',
 } as const;
 
 export const PHONE_DISPLAY = '(11) 98014-6039';
@@ -179,6 +191,60 @@ export const SPACES: SpaceItem[] = [
       'Circuitos elevados com tocas coloridas, escada firme e espaço livre para explorar.',
     src: MEDIA.quartoTealInteiro,
     spanClass: 'lg:col-span-6 aspect-[4/3]',
+  },
+  {
+    id: 'escadinha-laranja',
+    category: 'Exploração vertical',
+    title: 'Subida dos Nichos Coloridos',
+    description:
+      'Escada firme ligando nichos elevados em um quarto alegre e decorado especialmente para felinos.',
+    src: MEDIA.waEscadinhaLaranja,
+    spanClass: 'lg:col-span-4 aspect-square',
+  },
+  {
+    id: 'quarto-amarelo-branca',
+    category: 'Quarto amarelo',
+    title: 'Casinha & Cantinho de Brincar',
+    description:
+      'Nicho nuvem, casinha com escada, arranhadores coloridos e brinquedos interativos pelo chão.',
+    src: MEDIA.waQuartoAmareloBranca,
+    spanClass: 'lg:col-span-4 aspect-square',
+  },
+  {
+    id: 'torre-janela-telada',
+    category: 'Torre de escalada',
+    title: 'Torre Alta & Janela Telada',
+    description:
+      'Arranhador vertical completo com toca, mantinha macia e rede de proteção na janela.',
+    src: MEDIA.waTorreJanelaTelada,
+    spanClass: 'lg:col-span-4 aspect-square',
+  },
+  {
+    id: 'sala-rosa-tunel-oncinha',
+    category: 'Sala de recreação',
+    title: 'Sala Rosa com Túnel & Tocas',
+    description:
+      'Espaço amplo com túnel estampado, toca branca, cubo colorido e tapetes macios para relaxar.',
+    src: MEDIA.waSalaRosaOncinha,
+    spanClass: 'lg:col-span-4 aspect-square',
+  },
+  {
+    id: 'rede-varanda-telada',
+    category: 'Descanso seguro',
+    title: 'Rede de Janela Telada',
+    description:
+      'Caminha elevada acolchoada junto à tela de proteção para tomar sol e observar a rua em segurança.',
+    src: MEDIA.waRedeVarandaTelada,
+    spanClass: 'lg:col-span-4 aspect-square',
+  },
+  {
+    id: 'cy-carinho-natal',
+    category: 'Carinho de verdade',
+    title: 'Acolhimento & Afeto Diário',
+    description:
+      'Atenção próxima, clima festivo e muito amor em cada etapa da hospedagem do seu gatinho.',
+    src: MEDIA.waCyCarinhoGatinho,
+    spanClass: 'lg:col-span-4 aspect-square',
   },
   {
     id: 'espaco-livre-explorar',
