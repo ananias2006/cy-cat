@@ -20,6 +20,7 @@ export interface SpaceItem {
   title: string;
   description: string;
   src: string;
+  mediaType?: 'image' | 'video';
   spanClass: string;
 }
 
@@ -66,6 +67,22 @@ export const MEDIA = {
     '/assets/aistudio/SaveClip.App_658961530_18099854719786445_4300716832695687318_n_0907df0b.jpg',
   suiteSiames:
     '/assets/aistudio/SaveClip.App_655841308_17958102657072976_430737686410866806_n_c7b4fa05.jpg',
+  tourQuartoVideo:
+    '/assets/aistudio/SaveClip.App_AQMGkMqi92noHNecPJ20OjyhRQqL05_FA5HQlWaeCE6cUEX9ZRroZmCnHdwci14Oqe1UvV9SD4tCWxaDczo8SN1YNN78WOP8Zp7puQI_5a5181c5.mp4',
+  quartoTealInteiro:
+    '/assets/aistudio/SaveClip.App_652869912_18175204669379148_3490876045901674036_n_ca9c2549.jpg',
+  quartoTealBrinquedos:
+    '/assets/aistudio/SaveClip.App_656569997_18416706640127289_9115060046264329908_n_99fda8ca.jpg',
+  paredePonteElevada:
+    '/assets/aistudio/SaveClip.App_656255810_18386015029081678_2582268096766246348_n_38584b22.jpg',
+  coberturaTelada:
+    '/assets/aistudio/SaveClip.App_649228691_18088492562274947_7508785422891560915_n_1357da36.jpg',
+  caminhasParede:
+    '/assets/aistudio/SaveClip.App_650414867_18109174186787533_1702833472296253449_n_2b06cf2f.jpg',
+  quartoGatoTunel:
+    '/assets/aistudio/SaveClip.App_656837955_18310205305275107_8956592537846628401_n_7536a8d6.jpg',
+  gatoFrajola:
+    '/assets/aistudio/SaveClip.App_649246169_18075517100123942_3850104369948276484_n_7ee6f63c.jpg',
 } as const;
 
 export const PHONE_DISPLAY = '(11) 98014-6039';
@@ -125,49 +142,77 @@ export const SERVICES: ServiceItem[] = [
 
 export const SPACES: SpaceItem[] = [
   {
-    id: 'suites-aconchegantes',
-    category: 'Hospedagem exclusiva',
-    title: 'Suítes Aconchegantes',
+    id: 'sala-gatificada-completa',
+    category: 'Quarto inteiro',
+    title: 'Sala Gatificada Completa',
     description:
-      'Suítes preparadas com camas macias, tocas, túneis e tranquilidade para o seu gatinho.',
-    src: MEDIA.suiteSiames,
-    spanClass: 'lg:col-span-7 aspect-[16/10]',
+      'Visão completa do ambiente com nichos elevados, escadinhas, túneis, arranhadores e piso aconchegante.',
+    src: MEDIA.quartoTealInteiro,
+    spanClass: 'lg:col-span-7 aspect-[4/3] lg:aspect-auto lg:h-[500px]',
   },
   {
-    id: 'nichos-pontes',
-    category: 'Gatificação nas alturas',
-    title: 'Nichos & Pontes Suspensas',
+    id: 'tour-quarto-amarelo',
+    category: 'Vídeo do ambiente',
+    title: 'Tour pelo Quarto Amarelo',
     description:
-      'Circuitos elevados que respeitam o instinto felino de observar o ambiente lá do alto.',
-    src: MEDIA.nichosSuspensos,
-    spanClass: 'lg:col-span-5 aspect-[4/3] lg:aspect-auto lg:h-full',
+      'Nichos coloridos em diferentes alturas com passagens e escadinha para explorar em segurança.',
+    src: MEDIA.tourQuartoVideo,
+    mediaType: 'video',
+    spanClass: 'lg:col-span-5 aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-[500px]',
   },
   {
-    id: 'playground-exclusivo',
+    id: 'playground-tunel',
     category: 'Lazer e enriquecimento',
-    title: 'Playground Exclusivo',
+    title: 'Área do Playground & Túnel',
     description:
-      'Torres de escalada, arranhadores de sisal e brinquedos interativos para gastar energia.',
-    src: MEDIA.playgroundRoom,
-    spanClass: 'lg:col-span-4 aspect-[4/3] lg:aspect-[4/4]',
+      'Túnel colorido, arranhadores com bolinhas, prateleira na janela telada e caminhas macias.',
+    src: MEDIA.quartoTealBrinquedos,
+    spanClass: 'lg:col-span-4 aspect-square',
   },
   {
-    id: 'cantinho-soneca',
+    id: 'ponte-suspensa',
+    category: 'Gatificação nas alturas',
+    title: 'Ponte Suspensa & Camas Elevadas',
+    description:
+      'Passarela aérea de madeira conectando caminhas suspensas coloridas sob luz natural.',
+    src: MEDIA.paredePonteElevada,
+    spanClass: 'lg:col-span-4 aspect-square',
+  },
+  {
+    id: 'cobertura-telada',
+    category: 'Segurança total',
+    title: 'Cobertura Telada & Passarela',
+    description:
+      'Teto retrátil totalmente protegido por rede de segurança e ponte elevada para circular com tranquilidade.',
+    src: MEDIA.coberturaTelada,
+    spanClass: 'lg:col-span-4 aspect-square',
+  },
+  {
+    id: 'caminhas-alturas',
     category: 'Descanso tranquilo',
-    title: 'Cantinho da Soneca',
+    title: 'Caminhas nas Alturas',
     description:
-      'Tocas e caminhas acolchoadas para longas sonecas com todo conforto e segurança.',
-    src: MEDIA.casinhaSoneca,
-    spanClass: 'lg:col-span-4 aspect-[4/3] lg:aspect-[4/4]',
+      'Prateleiras firmes e caminhas coloridas acolchoadas para longas sonecas no alto.',
+    src: MEDIA.caminhasParede,
+    spanClass: 'lg:col-span-4 aspect-square',
   },
   {
-    id: 'carinho-acolhimento',
-    category: 'Atenção de perto',
-    title: 'Carinho & Acolhimento',
+    id: 'espaco-livre-explorar',
+    category: 'Ambiente amplo',
+    title: 'Espaço Livre para Explorar',
     description:
-      'Presença amorosa e cuidado individual para que cada hóspede se sinta seguro e amado.',
-    src: MEDIA.cyWithCat,
-    spanClass: 'lg:col-span-4 aspect-[4/3] lg:aspect-[4/4]',
+      'Chão amplo e limpo com túnel divertido e cantinhos de adaptação para cada hóspede.',
+    src: MEDIA.quartoGatoTunel,
+    spanClass: 'lg:col-span-4 aspect-square',
+  },
+  {
+    id: 'conforto-de-perto',
+    category: 'Acolhimento diário',
+    title: 'Conforto & Carinho de Perto',
+    description:
+      'Ambiente calmo, higienizado e pensado para deixar seu gatinho curioso e à vontade desde a chegada.',
+    src: MEDIA.gatoFrajola,
+    spanClass: 'lg:col-span-4 aspect-square',
   },
 ];
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Heart, Maximize2, X } from 'lucide-react';
+import { ArrowRight, Heart, Maximize2, Play, X } from 'lucide-react';
 import { SPACES, type SpaceItem } from '../data/hotelData';
 import { ResilientImage } from './ResilientImage';
 import { RevealBlock } from './RevealBlock';
@@ -56,24 +56,50 @@ export function SpacesSection({ onOpenWhatsApp }: SpacesSectionProps) {
                 type="button"
                 onClick={() => setSelectedSpace(space)}
                 className="w-full h-full block text-left relative overflow-hidden rounded-[2rem] bg-[#431B29] shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CC3E6B]"
-                aria-label={`Ampliar foto de ${space.title}`}
+                aria-label={
+                  space.mediaType === 'video'
+                    ? `Assistir vídeo de ${space.title}`
+                    : `Ampliar foto de ${space.title}`
+                }
               >
-                <ResilientImage
-                  src={space.src}
-                  alt={space.title}
-                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                  containerClassName="w-full h-full min-h-[260px]"
-                />
+                {space.mediaType === 'video' ? (
+                  <video
+                    src={space.src}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                    aria-label={space.title}
+                  />
+                ) : (
+                  <ResilientImage
+                    src={space.src}
+                    alt={space.title}
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                    containerClassName="absolute inset-0 w-full h-full"
+                  />
+                )}
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#2F111C]/92 via-[#2F111C]/25 to-transparent transition-opacity duration-300"
+                  className="absolute inset-0 bg-gradient-to-t from-[#2F111C]/92 via-[#2F111C]/20 to-transparent transition-opacity duration-300"
                   aria-hidden="true"
                 />
-                <span
-                  className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                  aria-hidden="true"
-                >
-                  <Maximize2 className="w-4 h-4" aria-hidden="true" />
-                </span>
+                {space.mediaType === 'video' ? (
+                  <span
+                    className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#CC3E6B]/90 backdrop-blur-md text-white flex items-center justify-center shadow-lg"
+                    aria-hidden="true"
+                  >
+                    <Play className="w-4 h-4 fill-white ml-0.5" aria-hidden="true" />
+                  </span>
+                ) : (
+                  <span
+                    className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                    aria-hidden="true"
+                  >
+                    <Maximize2 className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                )}
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
                   <span className="block text-xs sm:text-sm font-medium text-[#F59BB7] mb-1">
                     {space.category}
@@ -122,13 +148,25 @@ export function SpacesSection({ onOpenWhatsApp }: SpacesSectionProps) {
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
-            <div className="aspect-[16/10] max-h-[68vh] w-full bg-[#2A0F19]">
-              <ResilientImage
-                src={selectedSpace.src}
-                alt={selectedSpace.title}
-                className="w-full h-full object-cover"
-                containerClassName="w-full h-full"
-              />
+            <div className="aspect-[16/10] max-h-[68vh] w-full bg-[#2A0F19] flex items-center justify-center">
+              {selectedSpace.mediaType === 'video' ? (
+                <video
+                  src={selectedSpace.src}
+                  controls
+                  autoPlay
+                  loop
+                  playsInline
+                  className="w-full h-full max-h-[68vh] object-contain"
+                  aria-label={selectedSpace.title}
+                />
+              ) : (
+                <ResilientImage
+                  src={selectedSpace.src}
+                  alt={selectedSpace.title}
+                  className="w-full h-full max-h-[68vh] object-contain"
+                  containerClassName="w-full h-full flex items-center justify-center"
+                />
+              )}
             </div>
             <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#431B29] text-white">
               <div>
