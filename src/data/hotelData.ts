@@ -83,6 +83,8 @@ export const MEDIA = {
     '/assets/aistudio/SaveClip.App_656837955_18310205305275107_8956592537846628401_n_7536a8d6.jpg',
   gatoFrajola:
     '/assets/aistudio/SaveClip.App_649246169_18075517100123942_3850104369948276484_n_7ee6f63c.jpg',
+  quartoMarieCompleto:
+    '/assets/aistudio/SaveClip.App_627234417_18341828332210564_7256798278545179630_n_50083ee1.jpg',
 } as const;
 
 export const PHONE_DISPLAY = '(11) 98014-6039';
@@ -170,30 +172,30 @@ export const SPACES: SpaceItem[] = [
     spanClass: 'lg:col-span-4 aspect-square',
   },
   {
-    id: 'ponte-suspensa',
+    id: 'cantinho-sol-brinquedos',
+    category: 'Lazer e solzinho',
+    title: 'Cantinho do Sol & Brinquedos',
+    description:
+      'Túnel colorido, arranhadores com bolinhas, tapete fofinho e prateleira na janela telada.',
+    src: MEDIA.quartoTealBrinquedos,
+    spanClass: 'lg:col-span-4 aspect-square',
+  },
+  {
+    id: 'nichos-escada-teal',
     category: 'Gatificação nas alturas',
-    title: 'Ponte Suspensa & Camas Elevadas',
+    title: 'Nichos & Escadinha Suspensa',
     description:
-      'Passarela aérea de madeira conectando caminhas suspensas coloridas sob luz natural.',
-    src: MEDIA.paredePonteElevada,
+      'Circuitos elevados com tocas coloridas, escada firme e espaço livre para explorar.',
+    src: MEDIA.quartoTealInteiro,
     spanClass: 'lg:col-span-4 aspect-square',
   },
   {
-    id: 'cobertura-telada',
-    category: 'Segurança total',
-    title: 'Cobertura Telada & Passarela',
+    id: 'quarto-marie-completo',
+    category: 'Quarto inteiro',
+    title: 'Quarto Completo com Ponte & Nichos',
     description:
-      'Teto retrátil totalmente protegido por rede de segurança e ponte elevada para circular com tranquilidade.',
-    src: MEDIA.coberturaTelada,
-    spanClass: 'lg:col-span-4 aspect-square',
-  },
-  {
-    id: 'caminhas-alturas',
-    category: 'Descanso tranquilo',
-    title: 'Caminhas nas Alturas',
-    description:
-      'Prateleiras firmes e caminhas coloridas acolchoadas para longas sonecas no alto.',
-    src: MEDIA.caminhasParede,
+      'Visão geral do quarto com ponte suspensa, escadas, tocas, torre de arranhar e caminhas.',
+    src: MEDIA.quartoMarieCompleto,
     spanClass: 'lg:col-span-4 aspect-square',
   },
   {
