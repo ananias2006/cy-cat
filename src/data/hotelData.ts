@@ -30,17 +30,25 @@ export interface GalleryMoment {
   aspect: string;
 }
 
-export interface TestimonialSlot {
+export interface GoogleReview {
   id: string;
-  label: string;
-  placeholderQuote: string;
-  tutorPlaceholder: string;
-  petPlaceholder: string;
+  author: string;
+  meta: string;
+  timeAgo: string;
+  isNew?: boolean;
+  rating: number;
+  text: string;
+  isTruncated?: boolean;
+  avatarSrc?: string;
+  avatarInitial: string;
+  avatarBg: string;
+  isLocalGuide: boolean;
 }
 
 export const MEDIA = {
   logoEmblem:
     '/assets/aistudio/145574100_159854599235344_671059148737016440_n_8afda758.jpg',
+  giseleAvatar: '/assets/gisele-avatar.png',
   heroVideo: '/assets/aistudio/sem_dar_zoom_bc5e5165_154ffe81.mp4',
   cyWithCat:
     '/assets/aistudio/SaveClip.App_627147240_18335702407241753_7107919539713040597_n_5acef35c.jpg',
@@ -214,30 +222,41 @@ export const GALLERY_MOMENTS: GalleryMoment[] = [
   },
 ];
 
-export const TESTIMONIALS: TestimonialSlot[] = [
+export const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/hE5cJct7scJaWSYb6';
+
+export const GOOGLE_PLACE_INFO = {
+  name: 'Cy Cat Hotel',
+  rating: '5,0',
+  category: 'Hotel para gatos',
+  address: 'R. Ana Tomásia de Jesus, 100 · Bosque da Saúde, São Paulo - SP',
+  mapsUrl: GOOGLE_MAPS_URL,
+} as const;
+
+export const GOOGLE_REVIEWS: GoogleReview[] = [
   {
-    id: 'slot-1',
-    label: 'Avaliação de Tutor · Hospedagem Felina',
-    placeholderQuote:
-      'Espaço preparado para publicar o depoimento verdadeiro de um tutor que confiou a hospedagem do seu gatinho ao Cy Cat Hotel.',
-    tutorPlaceholder: 'Nome do Tutor',
-    petPlaceholder: 'Tutor(a) de [Nome do Gatinho]',
+    id: 'gisele-soares-lima',
+    author: 'Gisele Soares Lima',
+    meta: 'Local Guide · 15 avaliações · 8 fotos',
+    timeAgo: '6 dias atrás',
+    isNew: true,
+    rating: 5,
+    text: 'Merry já ficou hospedada duas vezes com a Cy, e recomendo de olhos fechados. Além do lugar ser lindo e todo preparado para o conforto dos gatinhos, a Cy é perfeita e muito amorosa com eles. Merry nem queria ir embora!',
+    avatarSrc: MEDIA.giseleAvatar,
+    avatarInitial: 'G',
+    avatarBg: '#1A73E8',
+    isLocalGuide: true,
   },
   {
-    id: 'slot-2',
-    label: 'Avaliação de Tutor · Adaptação & Gatificação',
-    placeholderQuote:
-      'Espaço reservado para compartilhar a experiência real de famílias que viram seus gatos tranquilos e felizes durante a estadia.',
-    tutorPlaceholder: 'Nome do Tutor',
-    petPlaceholder: 'Tutor(a) de [Nome do Gatinho]',
-  },
-  {
-    id: 'slot-3',
-    label: 'Avaliação de Tutor · Notícias Diárias',
-    placeholderQuote:
-      'Área pronta para receber novas histórias reais de carinho, atenção e tranquilidade vividas no Cy Cat Hotel.',
-    tutorPlaceholder: 'Nome do Tutor',
-    petPlaceholder: 'Tutor(a) de [Nome do Gatinho]',
+    id: 'aretha-z',
+    author: 'Aretha Z',
+    meta: 'Local Guide · 10 avaliações · 4 fotos',
+    timeAgo: '5 anos atrás',
+    rating: 5,
+    text: 'Minha gatinha não poderia ter tido uma experiência melhor! Precisei viajar, então fui em busca de hotel para gatos. Fiz uma pesquisa bem grande e encontrei o CY. Além de ter uma localização ótima, o espaço é muito bacana. Super limpinho,',
+    isTruncated: true,
+    avatarInitial: 'A',
+    avatarBg: '#E8710A',
+    isLocalGuide: true,
   },
 ];
 
