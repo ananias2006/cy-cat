@@ -144,12 +144,12 @@ export const SERVICES: ServiceItem[] = [
 
 export const SPACES: SpaceItem[] = [
   {
-    id: 'sala-gatificada-completa',
+    id: 'quarto-marie-completo',
     category: 'Quarto inteiro',
-    title: 'Sala Gatificada Completa',
+    title: 'Quarto Completo com Ponte & Nichos',
     description:
-      'Visão completa do ambiente com nichos elevados, escadinhas, túneis, arranhadores e piso aconchegante.',
-    src: MEDIA.quartoTealInteiro,
+      'Visão geral do quarto com ponte suspensa, escadas, tocas, torre de arranhar e caminhas.',
+    src: MEDIA.quartoMarieCompleto,
     spanClass: 'lg:col-span-7 aspect-[4/3] lg:aspect-auto lg:h-[500px]',
   },
   {
@@ -163,22 +163,13 @@ export const SPACES: SpaceItem[] = [
     spanClass: 'lg:col-span-5 aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-[500px]',
   },
   {
-    id: 'playground-tunel',
-    category: 'Lazer e enriquecimento',
-    title: 'Área do Playground & Túnel',
-    description:
-      'Túnel colorido, arranhadores com bolinhas, prateleira na janela telada e caminhas macias.',
-    src: MEDIA.quartoTealBrinquedos,
-    spanClass: 'lg:col-span-4 aspect-square',
-  },
-  {
     id: 'cantinho-sol-brinquedos',
     category: 'Lazer e solzinho',
     title: 'Cantinho do Sol & Brinquedos',
     description:
       'Túnel colorido, arranhadores com bolinhas, tapete fofinho e prateleira na janela telada.',
     src: MEDIA.quartoTealBrinquedos,
-    spanClass: 'lg:col-span-4 aspect-square',
+    spanClass: 'lg:col-span-6 aspect-[4/3]',
   },
   {
     id: 'nichos-escada-teal',
@@ -187,16 +178,7 @@ export const SPACES: SpaceItem[] = [
     description:
       'Circuitos elevados com tocas coloridas, escada firme e espaço livre para explorar.',
     src: MEDIA.quartoTealInteiro,
-    spanClass: 'lg:col-span-4 aspect-square',
-  },
-  {
-    id: 'quarto-marie-completo',
-    category: 'Quarto inteiro',
-    title: 'Quarto Completo com Ponte & Nichos',
-    description:
-      'Visão geral do quarto com ponte suspensa, escadas, tocas, torre de arranhar e caminhas.',
-    src: MEDIA.quartoMarieCompleto,
-    spanClass: 'lg:col-span-4 aspect-square',
+    spanClass: 'lg:col-span-6 aspect-[4/3]',
   },
   {
     id: 'espaco-livre-explorar',
@@ -205,7 +187,7 @@ export const SPACES: SpaceItem[] = [
     description:
       'Chão amplo e limpo com túnel divertido e cantinhos de adaptação para cada hóspede.',
     src: MEDIA.quartoGatoTunel,
-    spanClass: 'lg:col-span-4 aspect-square',
+    spanClass: 'lg:col-span-6 aspect-[4/3]',
   },
   {
     id: 'conforto-de-perto',
@@ -214,7 +196,7 @@ export const SPACES: SpaceItem[] = [
     description:
       'Ambiente calmo, higienizado e pensado para deixar seu gatinho curioso e à vontade desde a chegada.',
     src: MEDIA.gatoFrajola,
-    spanClass: 'lg:col-span-4 aspect-square',
+    spanClass: 'lg:col-span-6 aspect-[4/3]',
   },
 ];
 
