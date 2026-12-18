@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Heart, Maximize2, Play, X } from 'lucide-react';
 import { SPACES, type SpaceItem } from '../data/hotelData';
 import { ResilientImage } from './ResilientImage';
@@ -6,6 +6,91 @@ import { RevealBlock } from './RevealBlock';
 
 interface SpacesSectionProps {
   onOpenWhatsApp: (presetService?: string) => void;
+}
+
+interface InlineSpaceVideoProps {
+  src: string;
+  poster?: string;
+  title: string;
+}
+
+function InlineSpaceVideo({ src, poster, title }: InlineSpaceVideoProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    // Ensure HTML attributes required by iOS Safari are explicitly present
+    // (React only sets the DOM muted property, which Safari can ignore for autoplay)
+    video.defaultMuted = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', 'true');
+
+    const tryPlay = () => {
+      video.muted = true;
+      const promise = video.play();
+      if (promise && typeof promise.catch === 'function') {
+        promise.catch(() => {
+          // Keep poster visible if iOS Low Power Mode or Data Saver blocks autoplay
+        });
+      }
+    };
+
+    tryPlay();
+    video.addEventListener('canplay', tryPlay);
+    video.addEventListener('loadeddata', tryPlay);
+
+    const observer =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              if (entries.some((entry) => entry.isIntersecting)) {
+                tryPlay();
+              }
+            },
+            { threshold: 0.1 },
+          )
+        : null;
+
+    observer?.observe(video);
+
+    return () => {
+      video.removeEventListener('canplay', tryPlay);
+      video.removeEventListener('loadeddata', tryPlay);
+      observer?.disconnect();
+    };
+  }, [src]);
+
+  return (
+    <div className="absolute inset-0 w-full h-full">
+      {poster && (
+        <img
+          src={poster}
+          alt={title}
+          loading="eager"
+          className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+      )}
+      <video
+        ref={videoRef}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        poster={poster}
+        disableRemotePlayback
+        className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+        aria-label={title}
+      >
+        <source src={src} type="video/mp4" />
+      </video>
+    </div>
+  );
 }
 
 export function SpacesSection({ onOpenWhatsApp }: SpacesSectionProps) {
@@ -63,15 +148,10 @@ export function SpacesSection({ onOpenWhatsApp }: SpacesSectionProps) {
                 }
               >
                 {space.mediaType === 'video' ? (
-                  <video
+                  <InlineSpaceVideo
                     src={space.src}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                    aria-label={space.title}
+                    poster={space.poster}
+                    title={space.title}
                   />
                 ) : (
                   <ResilientImage
@@ -148,17 +228,26 @@ export function SpacesSection({ onOpenWhatsApp }: SpacesSectionProps) {
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
-            <div className="aspect-[16/10] max-h-[68vh] w-full bg-[#2A0F19] flex items-center justify-center">
+            <div
+              className={`max-h-[68vh] w-full bg-[#2A0F19] flex items-center justify-center ${
+                selectedSpace.mediaType === 'video'
+                  ? 'h-[58vh] sm:h-auto sm:aspect-[16/10]'
+                  : 'aspect-[16/10]'
+              }`}
+            >
               {selectedSpace.mediaType === 'video' ? (
                 <video
-                  src={selectedSpace.src}
                   controls
                   autoPlay
                   loop
                   playsInline
+                  preload="auto"
+                  poster={selectedSpace.poster}
                   className="w-full h-full max-h-[68vh] object-contain"
                   aria-label={selectedSpace.title}
-                />
+                >
+                  <source src={selectedSpace.src} type="video/mp4" />
+                </video>
               ) : (
                 <ResilientImage
                   src={selectedSpace.src}
