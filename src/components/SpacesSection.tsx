@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Heart, Maximize2, Play, X } from 'lucide-react';
+import { ArrowRight, Heart, Maximize2, X } from 'lucide-react';
 import { SPACES, type SpaceItem } from '../data/hotelData';
 import { ResilientImage } from './ResilientImage';
 import { RevealBlock } from './RevealBlock';
@@ -9,86 +9,82 @@ interface SpacesSectionProps {
 }
 
 interface InlineSpaceVideoProps {
-  src: string;
-  poster?: string;
-  title: string;
+  space: SpaceItem;
+  onExpand: (space: SpaceItem) => void;
 }
 
-function InlineSpaceVideo({ src, poster, title }: InlineSpaceVideoProps) {
+function VideoSpaceCard({ space, onExpand }: InlineSpaceVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    // Ensure HTML attributes required by iOS Safari are explicitly present
-    // (React only sets the DOM muted property, which Safari can ignore for autoplay)
+    // Guarantee HTML attributes required by iOS Safari are present on the element itself
     video.defaultMuted = true;
     video.muted = true;
     video.playsInline = true;
     video.setAttribute('muted', '');
     video.setAttribute('playsinline', '');
     video.setAttribute('webkit-playsinline', 'true');
+    video.setAttribute('x5-playsinline', 'true');
 
     const tryPlay = () => {
       video.muted = true;
       const promise = video.play();
       if (promise && typeof promise.catch === 'function') {
         promise.catch(() => {
-          // Keep poster visible if iOS Low Power Mode or Data Saver blocks autoplay
+          // Controls + poster stay visible so iPhone users can tap Play even in Low Power Mode
         });
       }
     };
 
     tryPlay();
     video.addEventListener('canplay', tryPlay);
-    video.addEventListener('loadeddata', tryPlay);
-
-    const observer =
-      typeof IntersectionObserver !== 'undefined'
-        ? new IntersectionObserver(
-            (entries) => {
-              if (entries.some((entry) => entry.isIntersecting)) {
-                tryPlay();
-              }
-            },
-            { threshold: 0.1 },
-          )
-        : null;
-
-    observer?.observe(video);
 
     return () => {
       video.removeEventListener('canplay', tryPlay);
-      video.removeEventListener('loadeddata', tryPlay);
-      observer?.disconnect();
     };
-  }, [src]);
+  }, [space.src]);
 
   return (
-    <div className="absolute inset-0 w-full h-full">
-      {poster && (
-        <img
-          src={poster}
-          alt={title}
-          loading="eager"
-          className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+    <div className={`${space.spanClass} relative flex flex-col overflow-hidden rounded-[2rem] bg-[#431B29] shadow-md`}>
+      <div className="relative flex-1 min-h-0 w-full bg-[#2A0F19]">
+        <video
+          ref={videoRef}
+          src={space.src}
+          poster={space.poster}
+          controls
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className="w-full h-full object-contain bg-[#2A0F19] block"
+          aria-label={space.title}
         />
-      )}
-      <video
-        ref={videoRef}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-        poster={poster}
-        disableRemotePlayback
-        className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-        aria-label={title}
-      >
-        <source src={src} type="video/mp4" />
-      </video>
+      </div>
+      <div className="shrink-0 px-5 py-4 sm:px-6 sm:py-5 bg-[#431B29] flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <span className="block text-xs sm:text-sm font-medium text-[#F59BB7] mb-0.5">
+            {space.category}
+          </span>
+          <h3 className="font-display font-bold text-lg sm:text-xl text-white">
+            {space.title}
+          </h3>
+          <p className="text-xs sm:text-sm text-white/85 leading-relaxed line-clamp-2 mt-0.5">
+            {space.description}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => onExpand(space)}
+          aria-label={`Abrir vídeo de ${space.title} em tela cheia`}
+          className="shrink-0 w-10 h-10 rounded-full bg-[#CC3E6B] hover:bg-[#B02E58] text-white flex items-center justify-center shadow-md cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        >
+          <Maximize2 className="w-4 h-4" aria-hidden="true" />
+        </button>
+      </div>
     </div>
   );
 }
@@ -131,69 +127,56 @@ export function SpacesSection({ onOpenWhatsApp }: SpacesSectionProps) {
         </RevealBlock>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
-          {SPACES.map((space, idx) => (
-            <RevealBlock
-              key={space.id}
-              delayMs={Math.min(idx * 50, 250)}
-              className={`${space.spanClass} relative group`}
-            >
-              <button
-                type="button"
-                onClick={() => setSelectedSpace(space)}
-                className="w-full h-full block text-left relative overflow-hidden rounded-[2rem] bg-[#431B29] shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CC3E6B]"
-                aria-label={
-                  space.mediaType === 'video'
-                    ? `Assistir vídeo de ${space.title}`
-                    : `Ampliar foto de ${space.title}`
-                }
+          {SPACES.map((space, idx) =>
+            space.mediaType === 'video' ? (
+              <VideoSpaceCard
+                key={space.id}
+                space={space}
+                onExpand={setSelectedSpace}
+              />
+            ) : (
+              <RevealBlock
+                key={space.id}
+                delayMs={Math.min(idx * 50, 250)}
+                className={`${space.spanClass} relative group`}
               >
-                {space.mediaType === 'video' ? (
-                  <InlineSpaceVideo
-                    src={space.src}
-                    poster={space.poster}
-                    title={space.title}
-                  />
-                ) : (
+                <button
+                  type="button"
+                  onClick={() => setSelectedSpace(space)}
+                  className="w-full h-full block text-left relative overflow-hidden rounded-[2rem] bg-[#431B29] shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CC3E6B]"
+                  aria-label={`Ampliar foto de ${space.title}`}
+                >
                   <ResilientImage
                     src={space.src}
                     alt={space.title}
                     className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                     containerClassName="absolute inset-0 w-full h-full"
                   />
-                )}
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#2F111C]/92 via-[#2F111C]/20 to-transparent transition-opacity duration-300"
-                  aria-hidden="true"
-                />
-                {space.mediaType === 'video' ? (
-                  <span
-                    className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#CC3E6B]/90 backdrop-blur-md text-white flex items-center justify-center shadow-lg"
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-[#2F111C]/92 via-[#2F111C]/20 to-transparent transition-opacity duration-300"
                     aria-hidden="true"
-                  >
-                    <Play className="w-4 h-4 fill-white ml-0.5" aria-hidden="true" />
-                  </span>
-                ) : (
+                  />
                   <span
                     className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200"
                     aria-hidden="true"
                   >
                     <Maximize2 className="w-4 h-4" aria-hidden="true" />
                   </span>
-                )}
-                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
-                  <span className="block text-xs sm:text-sm font-medium text-[#F59BB7] mb-1">
-                    {space.category}
-                  </span>
-                  <h3 className="font-display font-bold text-xl sm:text-2xl text-white mb-1.5">
-                    {space.title}
-                  </h3>
-                  <p className="text-sm text-white/85 leading-relaxed line-clamp-2 max-w-[42ch]">
-                    {space.description}
-                  </p>
-                </div>
-              </button>
-            </RevealBlock>
-          ))}
+                  <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+                    <span className="block text-xs sm:text-sm font-medium text-[#F59BB7] mb-1">
+                      {space.category}
+                    </span>
+                    <h3 className="font-display font-bold text-xl sm:text-2xl text-white mb-1.5">
+                      {space.title}
+                    </h3>
+                    <p className="text-sm text-white/85 leading-relaxed line-clamp-2 max-w-[42ch]">
+                      {space.description}
+                    </p>
+                  </div>
+                </button>
+              </RevealBlock>
+            ),
+          )}
         </div>
 
         <div className="mt-12 text-center">
@@ -237,6 +220,7 @@ export function SpacesSection({ onOpenWhatsApp }: SpacesSectionProps) {
             >
               {selectedSpace.mediaType === 'video' ? (
                 <video
+                  src={selectedSpace.src}
                   controls
                   autoPlay
                   loop
@@ -245,9 +229,7 @@ export function SpacesSection({ onOpenWhatsApp }: SpacesSectionProps) {
                   poster={selectedSpace.poster}
                   className="w-full h-full max-h-[68vh] object-contain"
                   aria-label={selectedSpace.title}
-                >
-                  <source src={selectedSpace.src} type="video/mp4" />
-                </video>
+                />
               ) : (
                 <ResilientImage
                   src={selectedSpace.src}

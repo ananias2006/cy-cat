@@ -68,7 +68,7 @@ export const MEDIA = {
     '/assets/aistudio/SaveClip.App_658961530_18099854719786445_4300716832695687318_n_0907df0b.jpg',
   suiteSiames:
     '/assets/aistudio/SaveClip.App_655841308_17958102657072976_430737686410866806_n_c7b4fa05.jpg',
-  tourQuartoVideo: '/assets/tour-quarto-amarelo-ios.mp4',
+  tourQuartoVideo: '/assets/tour-quarto-amarelo-v2.mp4',
   tourQuartoPoster: '/assets/tour-quarto-amarelo-poster.jpg',
   quartoTealInteiro:
     '/assets/aistudio/SaveClip.App_652869912_18175204669379148_3490876045901674036_n_ca9c2549.jpg',
@@ -174,7 +174,7 @@ export const SPACES: SpaceItem[] = [
     src: MEDIA.tourQuartoVideo,
     poster: MEDIA.tourQuartoPoster,
     mediaType: 'video',
-    spanClass: 'lg:col-span-5 aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-[500px]',
+    spanClass: 'lg:col-span-5 h-[520px] sm:h-[500px]',
   },
   {
     id: 'cantinho-sol-brinquedos',
